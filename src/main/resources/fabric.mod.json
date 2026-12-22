@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "crystalpvphelper",
+  "version": "${version}",
+  "name": "Crystal PvP Helper",
+  "description": "Client-side Crystal PvP automation: AutoCrystal (sword + obsidian crystal spam) and AutoAnchor (instant glowstone charge + totem detonate).",
+  "authors": [
+    "User"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.crystalpvp.helper.CrystalPvpHelperClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
