@@ -62,7 +62,7 @@ public class AutoCrystalModule {
         LocalPlayer player = client.player;
         ClientLevel level = client.level;
         MultiPlayerGameMode gameMode = client.gameMode;
-        if (player == null || level == null || gameMode == null || client.screen != null) {
+        if (player == null || level == null || gameMode == null) {
             return;
         }
 
@@ -91,7 +91,6 @@ public class AutoCrystalModule {
             EndCrystal crystal = findBestCrystalToBreak(level, player, rangeSq);
             if (crystal != null) {
                 gameMode.attack(player, crystal);
-                player.swing(InteractionHand.MAIN_HAND);
                 breakCooldown = config.crystalBreakDelayTicks;
             }
         }
@@ -108,7 +107,6 @@ public class AutoCrystalModule {
                     Vec3 hitVec = Vec3.atCenterOf(basePos).add(0.0, 0.5, 0.0);
                     BlockHitResult hitResult = new BlockHitResult(hitVec, Direction.UP, basePos, false);
                     gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hitResult);
-                    player.swing(InteractionHand.MAIN_HAND);
 
                     if (config.returnToSwordAfterCrystal && previousSlot != crystalSlot) {
                         InventoryHelper.selectHotbarSlot(client, player, previousSlot);

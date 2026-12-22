@@ -101,7 +101,6 @@ public class AutoAnchorModule {
                 }
                 InventoryHelper.selectHotbarSlot(client, player, glowstoneSlot);
                 gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hitResult);
-                player.swing(InteractionHand.MAIN_HAND);
             }
 
             stage = Stage.DETONATE_WITH_TOTEM;
@@ -121,7 +120,6 @@ public class AutoAnchorModule {
             // Switch to Totem of Undying (or fallback non-glowstone slot) and right-click anchor
             InventoryHelper.selectHotbarSlot(client, player, totemSlot);
             gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hitResult);
-            player.swing(InteractionHand.MAIN_HAND);
             reset();
         }
     }

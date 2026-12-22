@@ -95,18 +95,16 @@ public class CrystalPvpHelperClient implements ClientModInitializer {
             config.autoCrystalEnabled = !config.autoCrystalEnabled;
             config.save();
             String status = config.autoCrystalEnabled ? "§aВКЛ" : "§cВЫКЛ";
-            client.player.displayClientMessage(
-                    Component.literal("§7[CrystalPvP] §fАвто-Кристалл: " + status),
-                    true
+            client.player.sendOverlayMessage(
+                    Component.literal("§7[CrystalPvP] §fАвто-Кристалл: " + status)
             );
         }
         while (toggleAnchorKey.consumeClick()) {
             config.autoAnchorEnabled = !config.autoAnchorEnabled;
             config.save();
             String status = config.autoAnchorEnabled ? "§aВКЛ" : "§cВЫКЛ";
-            client.player.displayClientMessage(
-                    Component.literal("§7[CrystalPvP] §fАвто-Якорь: " + status),
-                    true
+            client.player.sendOverlayMessage(
+                    Component.literal("§7[CrystalPvP] §fАвто-Якорь: " + status)
             );
         }
     }
