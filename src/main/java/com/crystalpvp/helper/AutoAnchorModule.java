@@ -40,7 +40,7 @@ public class AutoAnchorModule {
         }
         this.pendingAnchorPos = anchorPos.immutable();
         this.stage = Stage.CHARGE_WITH_GLOWSTONE;
-        this.delayTicks = 0;
+        this.delayTicks = Math.max(0, config.anchorChargeDelayTicks);
         this.ticksAlive = 0;
     }
 
@@ -58,7 +58,7 @@ public class AutoAnchorModule {
         }
 
         ticksAlive++;
-        if (ticksAlive > 20) {
+        if (ticksAlive > 40) {
             reset();
             return;
         }

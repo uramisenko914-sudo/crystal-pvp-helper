@@ -45,10 +45,14 @@ public class CrystalPvpConfig {
     public boolean returnToSwordAfterCrystal = true;
 
     /**
-     * Delay in ticks between charging the Respawn Anchor with Glowstone and detonating with Totem.
-     * Set to 0 for same-tick instant detonation, or 1 for better server reliability.
+     * Delay in ticks after placing the Respawn Anchor before charging it with Glowstone (1 tick = 50 ms).
      */
-    public int anchorDetonateDelayTicks = 1;
+    public int anchorChargeDelayTicks = 3;
+
+    /**
+     * Delay in ticks between charging the Respawn Anchor with Glowstone and detonating with Totem (1 tick = 50 ms).
+     */
+    public int anchorDetonateDelayTicks = 3;
 
     /**
      * Maximum reach distance (in blocks) for AutoAnchor interactions.
